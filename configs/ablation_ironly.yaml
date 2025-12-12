@@ -1,0 +1,21 @@
+# configs/ablation_ironly.yaml
+# Ablation study: IRDCB blocks only (no MambaNeXt)
+# To create this, you need to modify hiermamba_yolo11s.yaml:
+# Replace all MambaNeXt blocks with C2f or IRDCB blocks
+
+include: [train.yaml]
+name: ablation_ironly_v11
+model: models/hiermamba_yolo11s.yaml  # If you create a C2f-only variant, point this to that file
+
+# Notes for creating ablation variants:
+# 1. ablation_ironly: Replace MambaNeXt with C2f (this config)
+# 2. ablation_mambaonly: Replace IRDCB with C2f
+# 3. ablation_no_stal: Keep full model but remove STALoss (name: 'no_stal_v11')
+# 4. ablation_no_p2: Remove P2 head (layers 22-23 in YAML)
+
+# Example workflow:
+# 1. Copy hiermamba_yolo11s.yaml to hiermamba_yolo11s_ironly.yaml
+# 2. Replace lines with MambaNeXt to C2f blocks:
+#    Before: - [-1, 6, MambaNeXt, [256]]
+#    After:  - [-1, 6, C2f, [256]]
+# 3. Run: python scripts/train.py --cfg configs/ablation_ironly.yaml

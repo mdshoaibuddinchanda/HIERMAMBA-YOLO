@@ -1,0 +1,60 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*.so
+
+# Deep learning: checkpoints, weights, logs, outputs
+*.h5
+*.ckpt
+*.pth
+*.pkl
+*.onnx
+*.tflite
+*.pb
+*.npz
+*.npy
+*.mlmodel
+*.joblib
+*.sav
+*.pt
+*.weights
+
+# TensorBoard and experiment logs
+logs/
+tb_logs/
+tensorboard/
+events.out.tfevents.*
+
+# Jupyter/IPython
+.ipynb_checkpoints/
+*.ipynb
+
+# Experiment outputs and cache
+outputs/
+results/
+checkpoints/
+wandb/
+mlruns/
+cache/
+__cache__/
+
+# Data and experiment outputs
+/data/images/
+/data/labels/
+/data/coco/
+/data/visdrone/
+data/*.zip
+data/*.tar
+data/*.tar.gz
+data/*.7z
+data/*.rar
+data/*.json
+/experiments/
+
+# Checkpoints and logs
+*.pt
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

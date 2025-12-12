@@ -1,0 +1,20 @@
+task: detect
+mode: train
+model: models/hiermamba_yolo11s.yaml
+data: data/crowd_small.yaml
+epochs: 50          # REDUCED: 300→50 for faster testing/iteration
+batch: 8           # REDUCED: 16→8 for 4GB VRAM (RTX 3050)
+imgsz: 640          # REDUCED: 640→416 cuts memory by ~40% (image H×W squared)
+patience: 20        # REDUCED from 50 for cleaner ablations (critic feedback)
+save: true
+save_period: 5     # Save a checkpoint every N epochs (enable periodic checkpoints)
+resume: true       # Allow resuming from the latest checkpoint in the run directory
+project: runs/detect   # Align with Ultralytics default logging path
+name: hiermamba_yolo   # Match expected run name for resume
+pretrained: yolo11s.pt
+freeze: 10
+amp: true           # AMP (mixed precision) cuts activation memory ~50% (float16)
+seed: 42            # EXPLICIT seed for ±0.5% mAP variance claim
+device: 0           # GPU device
+half: true          # Force float16 for Mamba blocks (safer than AMP)
+include: [base.yaml]

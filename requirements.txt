@@ -1,0 +1,17 @@
+torch==2.4.1
+torchvision==0.19.1
+ultralytics==8.3.2
+pycocotools==2.0.8
+matplotlib==3.9.2
+numpy==2.1.1
+opencv-python==4.10.0.84
+tensorboard==2.18.0
+ptflops==0.7.3
+pytest==8.3.3
+seaborn==0.13.2
+torchcam==0.4.0
+pandas==2.2.3
+einops==0.8.0
+pyyaml==6.0.2
+tqdm==4.66.5
+Pillow==10.4.0
